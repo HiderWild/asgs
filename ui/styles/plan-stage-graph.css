@@ -1,0 +1,176 @@
+.plan-stage-graph {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--card-padding);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.plan-stage-graph__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.plan-stage-graph__summary {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.plan-stage-graph__error {
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
+  border-radius: var(--radius);
+  background: var(--danger-wash);
+  color: var(--danger);
+}
+
+.plan-stage-graph__diagnostics { margin: var(--space-2) 0 0; padding-left: 1.25rem; }
+
+.plan-stage-graph__viewport {
+  overflow: auto;
+  min-height: 17rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+}
+
+.plan-stage-graph__canvas {
+  position: relative;
+  transform-origin: top left;
+  transition: transform var(--motion-standard) ease;
+}
+
+.plan-stage-graph__node {
+  position: absolute;
+  display: grid;
+  gap: var(--space-1);
+  width: 13rem;
+  min-height: 6.4rem;
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 1px 2px rgb(26 31 28 / 7%);
+}
+
+.plan-stage-graph__node:hover { background: var(--surface-hover); }
+.plan-stage-graph__node:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.plan-stage-graph__node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-wash); }
+.plan-stage-graph__node--isolated { border-style: dashed; }
+.plan-stage-graph__node--error { border-color: var(--danger); background: var(--danger-wash); }
+
+.plan-stage-graph__node-id,
+.plan-stage-graph__node-meta,
+.plan-stage-graph__node-flag,
+.plan-stage-graph__node-isolated {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.plan-stage-graph__node-isolated { color: var(--warning); }
+
+/* Frontier markers (asgs_plan_ready_frontier): a runnable stage is accent,
+   a dependency-ready stage waits on entry conditions, a blocked stage waits
+   on missing dependency results — the same hue pairs as status badges. */
+.plan-stage-graph__node-frontier {
+  display: inline-flex;
+  align-self: start;
+  width: fit-content;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.plan-stage-graph__node-frontier--ready {
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+}
+
+.plan-stage-graph__node-frontier--dependency_ready {
+  background: var(--warning-wash);
+  color: var(--warning);
+}
+
+.plan-stage-graph__node-frontier--blocked {
+  background: var(--danger-wash);
+  color: var(--danger);
+}
+
+/* Edges remain textual/a11y-neutral in this first canvas: visual placement is
+   intentionally subordinate to the server's explicit dependency lists. */
+.plan-stage-graph__edge { display: none; }
+
+/* Extreme-parallel overlay (asgs_extreme_inspect): a mock-bound edge is a
+   dashed connector between its two stage nodes with a "mock" chip; a
+   forbidden Stage gains the "仅极限并行生效" note beside its flag; repairable
+   gaps show the inspect hint (add-mock guidance / "等待直接依赖"). */
+.plan-stage-graph__edge--mock {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  border-top: 2px dashed var(--accent);
+  pointer-events: none;
+}
+
+.plan-stage-graph__edge-label {
+  position: absolute;
+  top: calc(-0.4rem - 0.6em);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.plan-stage-graph__node-extreme-note,
+.plan-stage-graph__node-extreme-hint {
+  display: inline-flex;
+  align-self: start;
+  width: fit-content;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+}
+
+.plan-stage-graph__node-extreme-note {
+  border: 1px dashed var(--warning);
+  background: var(--warning-wash);
+  color: var(--warning);
+}
+
+.plan-stage-graph__node-extreme-hint {
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+
+.plan-stage-graph__extreme-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.plan-stage-graph__extreme-label {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 899px) {
+  .plan-stage-graph { padding: var(--card-padding-sm); }
+  .plan-stage-graph__viewport { min-height: 15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-stage-graph__canvas { transition: none; }
+}

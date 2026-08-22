@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>ASGS 项目工作台</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232f6554'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app" id="app" data-sidebar="expanded">
+      <header class="topbar">
+        <span class="topbar__brand">ASGS</span>
+
+        <div class="topbar__context">
+          <div id="repository-select" data-testid="repository-select" class="topbar__dropdown" aria-label="仓库"></div>
+          <div id="worktree-select" data-testid="worktree-select" class="topbar__dropdown" aria-label="工作树或分支"></div>
+        </div>
+
+        <span class="topbar__separator" aria-hidden="true"></span>
+
+        <div class="topbar__facts" id="topbar-facts">
+          <span class="context-fact">
+            <span class="context-fact__label">提交</span>
+            <span class="context-fact__value mono" id="commit-short-id" data-testid="commit-short-id">—</span>
+          </span>
+          <span class="context-fact topbar__commit">
+            <span class="context-fact__value" id="commit-subject" data-testid="commit-subject">—</span>
+          </span>
+          <span class="context-fact sr-only">
+            <span class="context-fact__label">ASGS 版本</span>
+            <span class="context-fact__value mono" id="asgs-version" data-testid="asgs-version">—</span>
+          </span>
+          <span class="context-fact sr-only">
+            <span class="context-fact__label">读取完成</span>
+            <span class="context-fact__value mono" id="read-time" data-testid="read-time">—</span>
+          </span>
+        </div>
+
+        <span class="topbar__spacer"></span>
+
+        <div class="topbar__actions">
+          <span class="badge" id="snapshot-state" data-testid="snapshot-state">载入中</span>
+          <span class="badge badge--readonly" data-testid="read-only-tag" title="当前为只读模式，不提供写操作">只读</span>
+          <button class="button button--icon" id="refresh-button" data-testid="refresh-button" type="button" title="刷新数据" aria-label="刷新数据">⟳</button>
+          <div class="menu">
+            <button class="button button--icon" id="more-button" data-testid="more-button" type="button" title="更多操作" aria-label="更多操作" aria-expanded="false" aria-haspopup="menu">⋯</button>
+            <div class="menu__panel" id="more-menu" role="menu" hidden>
+              <button class="menu__item" id="copy-link-button" data-testid="copy-link-button" type="button" role="menuitem">复制当前链接</button>
+              <button class="menu__item" id="copy-commit-button" type="button" role="menuitem">复制提交哈希</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="sidebar" id="sidebar" aria-label="工作台页面">
+        <a class="sidebar__link" data-page="overview" href="#/overview" aria-current="page" title="概览">
+          <span class="sidebar__icon" aria-hidden="true">◧</span>
+          <span class="sidebar__label">概览</span>
+        </a>
+        <a class="sidebar__link" data-page="work-items" href="#/work-items" title="工作项">
+          <span class="sidebar__icon" aria-hidden="true">☰</span>
+          <span class="sidebar__label">工作</span>
+          <span class="sidebar__count" data-nav-count="work-items" title="工作项总数"></span>
+        </a>
+        <a class="sidebar__link" data-page="architecture" href="#/architecture" title="架构">
+          <span class="sidebar__icon" aria-hidden="true">◈</span>
+          <span class="sidebar__label">架构</span>
+        </a>
+        <a class="sidebar__link" data-page="validation" href="#/validation" title="验证">
+          <span class="sidebar__icon" aria-hidden="true">✓</span>
+          <span class="sidebar__label">验证</span>
+          <span class="sidebar__count" data-nav-count="validation" title="测试定义数"></span>
+        </a>
+        <a class="sidebar__link" data-page="snapshot" href="#/snapshot" title="快照">
+          <span class="sidebar__icon" aria-hidden="true">▣</span>
+          <span class="sidebar__label">快照</span>
+        </a>
+        <a class="sidebar__link" data-page="editor" href="#/editor" title="编辑工作树">
+          <span class="sidebar__icon" aria-hidden="true">✎</span>
+          <span class="sidebar__label">编辑</span>
+        </a>
+        <button class="button button--quiet sidebar__toggle" id="sidebar-toggle" type="button" aria-label="折叠侧边导航" title="折叠侧边导航">«</button>
+      </nav>
+
+      <main class="main" id="page-content" data-testid="page-content" tabindex="-1"></main>
+    </div>
+
+    <p class="sr-only" id="app-status" data-testid="app-status" aria-live="polite">正在连接只读 API…</p>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

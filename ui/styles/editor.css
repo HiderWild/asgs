@@ -1,0 +1,117 @@
+/* Local core-record editor: working-tree write forms. */
+
+.editor__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--layout-control-gap);
+  margin-bottom: var(--layout-section-gap);
+}
+
+.editor__notice,
+.panel__note {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  margin: var(--layout-control-gap) 0;
+}
+
+.editor__panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: var(--layout-panel-padding);
+  margin-bottom: var(--layout-section-gap);
+}
+
+.editor__panel-title {
+  margin: 0 0 var(--layout-field-gap);
+  color: var(--ink);
+  font-size: var(--text-md);
+}
+
+.editor__form,
+.editor__field {
+  display: block;
+}
+
+.editor__field {
+  margin-bottom: var(--layout-field-gap);
+}
+
+.editor__label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-bottom: var(--layout-control-gap);
+}
+
+.editor__input {
+  width: 100%;
+  min-height: var(--control-height);
+  box-sizing: border-box;
+  padding: var(--layout-control-gap) var(--layout-field-gap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.editor__input--multiline {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+.editor__check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--layout-control-gap);
+}
+
+.editor__object-list {
+  margin: var(--layout-control-gap) 0 var(--layout-field-gap);
+}
+
+.editor__object-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-field-gap);
+  margin-bottom: var(--layout-field-gap);
+}
+
+.editor__object-row {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--layout-field-gap);
+}
+
+.editor__row-field {
+  display: block;
+  margin-bottom: var(--layout-field-gap);
+}
+
+.editor__row-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-bottom: var(--layout-control-gap);
+}
+
+.editor__union {
+  margin: var(--layout-control-gap) 0;
+}
+
+.editor__hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin: var(--layout-control-gap) 0;
+}
+
+.editor__feedback {
+  margin: var(--layout-field-gap) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.editor__feedback--danger {
+  color: var(--danger);
+}

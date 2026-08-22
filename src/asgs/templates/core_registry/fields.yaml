@@ -1,0 +1,411 @@
+version: 2
+fields:
+  id: {type: text}
+  type: {type: text}
+  summary: {type: text}
+  description: {type: text}
+  request_type: {type: request_type}
+  request_details: {type: request_details}
+  desired_behavior: {type: text}
+  affected_users: {type: nonempty_text_list}
+  current_behavior: {type: text}
+  expected_behavior: {type: text}
+  expected_after: {type: text}
+  reproduction_steps: {type: nonempty_text_list}
+  actual_result: {type: text}
+  expected_result: {type: text}
+  affected_environments: {type: nonempty_text_list}
+  metric: {type: text}
+  current_value: {type: text}
+  target_value: {type: text}
+  unit: {type: text}
+  measurement_environment: {type: text}
+  failure_pattern: {type: text}
+  triggering_conditions: {type: nonempty_text_list}
+  expected_reliability: {type: text}
+  affected_boundary: {type: text}
+  observable_risk: {type: text}
+  protected_detail_refs: {type: nonempty_text_list}
+  target_platforms: {type: nonempty_text_list}
+  current_support: {type: text}
+  expected_support: {type: text}
+  source_data: {type: text}
+  target_format: {type: text}
+  compatibility_period: {type: text}
+  recovery_method: {type: text}
+  user_stories: {type: user_story_list}
+  story_id: {type: text}
+  actor: {type: text}
+  situation: {type: text}
+  action: {type: text}
+  acceptance_criteria: {type: acceptance_criterion_list}
+  criterion_id: {type: text}
+  verification_method: {type: verification_method}
+  required_evidence_kinds: {type: nonempty_evidence_kind_list}
+  must_not_happen: {type: text_list}
+  must_not_change: {type: change_restriction_list}
+  rule_id: {type: text}
+  kind: {type: restriction_kind}
+  path_rule: {type: text}
+  reason: {type: text}
+  lifecycle_status: {type: lifecycle_status}
+  requirement_ids: {type: requirement_reference_list}
+  included_components: {type: unique_text_list}
+  included_paths: {type: nonempty_path_list}
+  included_behaviors: {type: unique_text_list}
+  excluded_components: {type: unique_text_list}
+  excluded_paths: {type: path_list}
+  excluded_behaviors: {type: unique_text_list}
+  execution_status: {type: execution_status}
+  plan_id: {type: plan_reference}
+  ordinal: {type: integer}
+  status: {type: status}
+  depends_on_stage_ids: {type: stage_reference_list}
+  speculative_start_forbidden: {type: boolean}
+  entry_conditions: {type: text_list}
+  expected_results: {type: text_list}
+  completion_conditions: {type: nonempty_text_list}
+  default_agent_profile_id: {type: profile_reference}
+  default_agent_profile_revision: {type: integer}
+  default_agent_profile_digest: {type: text}
+  coordinator_profile_id: {type: profile_reference}
+  coordinator_profile_revision: {type: integer}
+  coordinator_profile_digest: {type: text}
+  blocked_reason: {type: text}
+  rework_reason: {type: text}
+  stage_id: {type: stage_reference}
+  task_id: {type: task_reference}
+  completion_requirement: {type: completion_requirement}
+  planned_changes: {type: planned_change_list}
+  operation: {type: operation}
+  module_id: {type: text}
+  component_id: {type: text}
+  target_paths: {type: nonempty_path_list}
+  expected_absence: {type: text}
+  from_path: {type: text}
+  to_path: {type: text}
+  migration_kind: {type: migration_kind}
+  source_paths: {type: nonempty_path_list}
+  destination_paths: {type: nonempty_path_list}
+  compatibility_strategy: {type: text}
+  depends_on_task_ids: {type: task_reference_list}
+  contract_refs: {type: contract_ref_list}
+  contract_id: {type: contract_reference}
+  contract_revision: {type: integer}
+  definition_digest: {type: text}
+  satisfies_criterion_ids: {type: criterion_reference_list}
+  implements_test_case_ids: {type: test_case_reference_list}
+  agent_profile_id: {type: profile_reference}
+  agent_profile_revision: {type: integer}
+  agent_profile_digest: {type: text}
+  name: {type: text}
+  purpose: {type: text}
+  bootstrap_instructions: {type: text}
+  focus: {type: text}
+  working_method: {type: text}
+  personality: {type: text}
+  communication_style: {type: text}
+  context_paths: {type: path_list}
+  preferred_tools: {type: unique_text_list}
+  default_checks: {type: unique_text_list}
+  common_failure_warnings: {type: text_list}
+  lifecycle_guidance: {type: text}
+  extensions: {type: annotations}
+  owner_component_id: {type: text}
+  version: {type: text}
+  specification_path: {type: text}
+  contract_tests: {type: test_case_reference_list}
+  mock_path: {type: text}
+  mock_digest: {type: text}
+  mock_contract_digest: {type: text}
+  method: {type: text}
+  route: {type: text}
+  request_schema: {type: text}
+  response_status: {type: text}
+  response_schema: {type: text}
+  authentication_requirement: {type: text}
+  executable: {type: text}
+  subcommand: {type: text}
+  arguments: {type: text_list}
+  stdin_format: {type: text}
+  stdout_format: {type: text}
+  stderr_format: {type: text}
+  exit_codes: {type: nonempty_text_list}
+  topic: {type: text}
+  payload_schema: {type: text}
+  ordering: {type: text}
+  delivery_rules: {type: text}
+  retry_rules: {type: text}
+  format: {type: text}
+  encoding: {type: text}
+  atomic_write_required: {type: boolean}
+  compatibility_rules: {type: text}
+  language: {type: text}
+  module: {type: text}
+  symbol: {type: text}
+  input_types: {type: text_list}
+  output_types: {type: text_list}
+  declared_errors: {type: text_list}
+  definition_status: {type: definition_status}
+  verifies_criterion_ids: {type: criterion_reference_list}
+  required_platforms: {type: unique_text_list}
+  target_module_id: {type: text}
+  inputs: {type: nonempty_text_list}
+  expected_outputs: {type: nonempty_text_list}
+  setup: {type: nonempty_text_list}
+  fixtures: {type: nonempty_text_list}
+  assertions: {type: nonempty_text_list}
+  cleanup: {type: nonempty_text_list}
+  starting_state: {type: text}
+  steps: {type: journey_step_list}
+  step_id: {type: text}
+  execution_method: {type: journey_execution_method}
+  expected_ui_change: {type: text}
+  expected_backend_effect: {type: text}
+  real_resource_check: {type: text}
+  test_case_id: {type: test_case_reference}
+  test_method: {type: test_method}
+  paths: {type: path_list}
+  selector: {type: text}
+  native_test_id: {type: text}
+  runner_id: {type: text}
+  build_command_id: {type: text}
+  supported_platforms: {type: unique_text_list}
+  artifact_role: {type: text}
+  covers_step_ids: {type: journey_step_reference_list}
+  produces_evidence_kinds: {type: nonempty_evidence_kind_list}
+  test_binding_id: {type: test_binding_reference}
+  test_case_definition_digest: {type: text}
+  test_binding_definition_digest: {type: text}
+  tested_commit: {type: text}
+  tested_tree_digest: {type: text}
+  tested_paths_digest: {type: text}
+  outcome: {type: outcome}
+  evidence_kind: {type: evidence_kind}
+  failure_class: {type: failure_class}
+  artifact_location: {type: text}
+  artifact_digest: {type: text}
+  observed_at: {type: text}
+  subject_type: {type: subject_type}
+  subject_id: {type: text}
+  test_evidence_ids: {type: test_evidence_reference_list}
+  exec_traj: {type: annotations}
+  dependency_stage_id: {type: text}
+  source: {type: text}
+  result_id: {type: text}
+  contract_digest: {type: text}
+  dependency_inputs: {type: dependency_input_list}
+object_types:
+  user_story:
+    required: [story_id, actor, situation, action, expected_result]
+    optional: []
+    stable_id_field: story_id
+  acceptance_criterion:
+    required: [criterion_id, description, verification_method, required_evidence_kinds]
+    optional: []
+    stable_id_field: criterion_id
+  journey_step:
+    required: [step_id, action, execution_method, required_evidence_kinds]
+    optional: [expected_ui_change, expected_backend_effect, real_resource_check]
+    stable_id_field: step_id
+  contract_ref:
+    required: [contract_id, contract_revision, definition_digest]
+    optional: []
+tagged_unions:
+  request_details:
+    discriminator: request_type
+    variants:
+      new_feature:
+        required: [request_type, desired_behavior, affected_users]
+        optional: []
+      behavior_change:
+        required: [request_type, current_behavior, expected_behavior]
+        optional: []
+      bug_fix:
+        required: [request_type, reproduction_steps, actual_result, expected_result, affected_environments]
+        optional: []
+      performance_target:
+        required: [request_type, metric, current_value, target_value, unit, measurement_environment]
+        optional: []
+      stability_problem:
+        required: [request_type, failure_pattern, triggering_conditions, expected_reliability]
+        optional: []
+      security_problem:
+        required: [request_type, affected_boundary, observable_risk, protected_detail_refs]
+        optional: []
+      platform_support:
+        required: [request_type, target_platforms, current_support, expected_support]
+        optional: []
+      data_migration:
+        required: [request_type, source_data, target_format, compatibility_period, recovery_method]
+        optional: []
+  change_restriction:
+    discriminator: kind
+    variants:
+      path:
+        required: [rule_id, kind, path_rule, description]
+        optional: [reason]
+      behavior:
+        required: [rule_id, kind, description]
+        optional: [reason]
+      interface:
+        required: [rule_id, kind, description]
+        optional: [reason]
+      data:
+        required: [rule_id, kind, description]
+        optional: [reason]
+  planned_change:
+    discriminator: operation
+    variants:
+      create:
+        required: [operation, target_paths, expected_after]
+        optional: [module_id, component_id, must_not_change]
+      modify:
+        required: [operation, target_paths, expected_after]
+        optional: [module_id, component_id, current_behavior, must_not_change]
+      delete:
+        required: [operation, target_paths, expected_absence]
+        optional: [module_id, component_id, must_not_change]
+      rename:
+        required: [operation, from_path, to_path]
+        optional: [module_id, component_id, expected_after, must_not_change]
+      migrate:
+        required:
+          [operation, migration_kind, source_paths, destination_paths, compatibility_strategy, recovery_method, expected_after]
+        optional: [module_id, component_id, must_not_change]
+  dependency_input:
+    discriminator: source
+    variants:
+      result:
+        required: [dependency_stage_id, source, result_id]
+        optional: []
+      mock:
+        required: [dependency_stage_id, source, mock_digest]
+        optional: [contract_digest]
+record_types:
+  Requirement:
+    schema:
+      current: asgs-record/Requirement/v1
+      legacy_read: {}
+    required:
+      [id, type, summary, description, request_type, request_details, user_stories, acceptance_criteria, must_not_happen, must_not_change, lifecycle_status]
+    optional: []
+  Plan:
+    schema:
+      current: asgs-record/Plan/v1
+      legacy_read: {}
+    required:
+      [id, type, summary, description, requirement_ids, included_components, included_paths, included_behaviors, excluded_components, excluded_paths, excluded_behaviors, execution_status]
+    optional: []
+    purpose: "A committed execution plan with stages and risk rulings."
+    when_to_create: "Before implementing a multi-step change; not for exploration notes."
+    lifecycle: "not_started -> active -> completed, with paused / blocked / cancelled as intermediate states"
+  PlanStage:
+    schema:
+      current: asgs-record/PlanStage/v1
+      legacy_read: {}
+    required:
+      [id, type, plan_id, ordinal, summary, description, status, depends_on_stage_ids, entry_conditions, expected_results, completion_conditions]
+    optional:
+      [speculative_start_forbidden, default_agent_profile_id, default_agent_profile_revision, default_agent_profile_digest, coordinator_profile_id, coordinator_profile_revision, coordinator_profile_digest, blocked_reason, rework_reason]
+  Task:
+    schema:
+      current: asgs-record/Task/v1
+      legacy_read: {}
+    required:
+      [id, type, stage_id, summary, description, status, completion_requirement, planned_changes, completion_conditions]
+    optional:
+      [depends_on_task_ids, contract_refs, satisfies_criterion_ids, implements_test_case_ids, agent_profile_id, agent_profile_revision, agent_profile_digest, blocked_reason, rework_reason, exec_traj]
+    purpose: "A single actionable unit of work within a stage."
+    when_to_create: "When a stage needs a scoped, individually trackable unit of execution."
+    lifecycle: "planned -> active -> completed, with paused / blocked / rework_required / cancelled as intermediate states"
+  AgentBootstrapProfile:
+    schema:
+      current: asgs-record/AgentBootstrapProfile/v1
+      legacy_read: {}
+    required: [id, type, name, purpose, bootstrap_instructions, status]
+    optional:
+      [focus, working_method, personality, communication_style, context_paths, preferred_tools, default_checks, common_failure_warnings, lifecycle_guidance, extensions]
+  HttpContract:
+    schema:
+      current: asgs-record/HttpContract/v1
+      legacy_read: {}
+    required:
+      [id, type, owner_component_id, version, status, method, route, request_schema, response_status, response_schema, authentication_requirement]
+    optional: [specification_path, contract_tests, mock_path, mock_digest, mock_contract_digest]
+  CliContract:
+    schema:
+      current: asgs-record/CliContract/v1
+      legacy_read: {}
+    required:
+      [id, type, owner_component_id, version, status, executable, subcommand, arguments, stdin_format, stdout_format, stderr_format, exit_codes]
+    optional: [specification_path, contract_tests, mock_path, mock_digest, mock_contract_digest]
+  EventContract:
+    schema:
+      current: asgs-record/EventContract/v1
+      legacy_read: {}
+    required:
+      [id, type, owner_component_id, version, status, topic, payload_schema, ordering, delivery_rules, retry_rules]
+    optional: [specification_path, contract_tests, mock_path, mock_digest, mock_contract_digest]
+  FileContract:
+    schema:
+      current: asgs-record/FileContract/v1
+      legacy_read: {}
+    required:
+      [id, type, owner_component_id, version, status, path_rule, format, encoding, atomic_write_required, compatibility_rules]
+    optional: [specification_path, contract_tests, mock_path, mock_digest, mock_contract_digest]
+  CallableContract:
+    schema:
+      current: asgs-record/CallableContract/v1
+      legacy_read: {}
+    required:
+      [id, type, owner_component_id, version, status, language, module, symbol, input_types, output_types, declared_errors]
+    optional: [specification_path, contract_tests, mock_path, mock_digest, mock_contract_digest]
+  ModuleTestCase:
+    schema:
+      current: asgs-record/ModuleTestCase/v1
+      legacy_read: {}
+    required:
+      [id, type, summary, purpose, definition_status, verifies_criterion_ids, required_platforms, required_evidence_kinds, target_module_id, inputs, expected_outputs, setup, fixtures, assertions, cleanup]
+    optional: []
+    purpose: "A closed module-level test definition verifying one module's behavior."
+    when_to_create: "When a module behavior must be verified with declared inputs, outputs, and assertions."
+    lifecycle: "active -> retired"
+  UserJourneyTestCase:
+    schema:
+      current: asgs-record/UserJourneyTestCase/v1
+      legacy_read: {}
+    required:
+      [id, type, summary, purpose, definition_status, verifies_criterion_ids, required_platforms, required_evidence_kinds, actor, starting_state, steps, cleanup]
+    optional: []
+    purpose: "A closed user-journey test definition verifying a real workflow end to end."
+    when_to_create: "When a multi-step user flow must be verified across UI and backend effects."
+    lifecycle: "active -> retired"
+  TestBinding:
+    schema:
+      current: asgs-record/TestBinding/v1
+      legacy_read: {}
+    required:
+      [id, type, test_case_id, test_method, paths, supported_platforms, artifact_role, covers_step_ids, produces_evidence_kinds]
+    optional: [selector, native_test_id, runner_id, build_command_id]
+  TestEvidence:
+    schema:
+      current: asgs-record/TestEvidence/v1
+      legacy_read: {}
+    required:
+      [id, type, test_case_id, test_binding_id, test_case_definition_digest, test_binding_definition_digest, tested_commit, tested_tree_digest, outcome, evidence_kind, observed_at]
+    optional: [tested_paths_digest, failure_class, artifact_location, artifact_digest]
+  TaskResult:
+    schema:
+      current: asgs-record/TaskResult/v1
+      legacy_read: {}
+    required:
+      [id, type, task_id, stage_id, plan_id, subject_type, subject_id, outcome, test_evidence_ids, observed_at]
+    optional: [summary, failure_class]
+  StageResult:
+    schema:
+      current: asgs-record/StageResult/v1
+      legacy_read: {}
+    required:
+      [id, type, stage_id, plan_id, subject_type, subject_id, outcome, test_evidence_ids, observed_at]
+    optional: [summary, failure_class, dependency_inputs]

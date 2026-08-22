@@ -1,0 +1,488 @@
+/* ---------- Resizable two-pane architecture layout ---------- */
+
+.arch {
+  display: grid;
+  grid-template-columns: var(--arch-pane, 264px) 6px minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+  /* Fill the remaining viewport without inventing extra whitespace below. */
+  height: calc(100vh - var(--topbar-height) - 8.5rem);
+  min-height: 22rem;
+}
+
+/* Module browser collapsed to a rail: the canvas owns the full width. The
+   canvas panel is pinned to the third track explicitly, because hiding the
+   pane and resizer (display:none) would otherwise let auto-placement drop the
+   canvas into the first 0px track. */
+.arch[data-pane="collapsed"] {
+  grid-template-columns: 0 0 minmax(0, 1fr);
+}
+
+.arch[data-pane="collapsed"] .arch__pane,
+.arch[data-pane="collapsed"] .arch__resizer { display: none; }
+
+.arch[data-pane="collapsed"] .arch__canvas-panel { grid-column: 3; }
+
+.arch__reopen {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 6;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+/* Below 1200 the module browser starts narrower so the canvas keeps room. */
+@media (max-width: 1199px) {
+  .arch { --arch-pane: 208px; }
+}
+
+.arch__pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.arch__pane-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.arch__pane-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.arch__pane-row input[type="search"] { flex: 1 1 auto; min-width: 0; }
+.arch__pane-row select { flex: 1 1 0; min-width: 0; }
+
+.arch__pane-row--actions { justify-content: space-between; }
+.arch__pane-row--actions .button { min-height: 24px; padding: 0 var(--space-2); font-size: var(--text-xs); }
+
+.arch__pane-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+
+.arch__tree-host { display: flex; flex-direction: column; min-width: 0; }
+
+.arch__pane-label {
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.arch__resizer {
+  width: 6px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-muted);
+  cursor: col-resize;
+}
+
+.arch__resizer:hover, .arch__resizer:focus-visible { background: var(--line-strong); }
+
+.arch__canvas-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.arch__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.arch__toolbar-spacer { flex: 1 1 auto; }
+
+.arch__zoom {
+  min-width: 3.5rem;
+  color: var(--ink-faint);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+/* ---------- Module tree ---------- */
+
+.project-tree { min-width: 0; padding: var(--space-1) var(--space-2); }
+
+.project-tree-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.project-tree-item:hover { background: var(--surface-hover); color: var(--ink); }
+
+.project-tree-item[aria-selected="true"] {
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.project-tree-item__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-tree-item__twisty {
+  flex: 0 0 auto;
+  width: 12px;
+  color: var(--ink-faint);
+  font-size: 9px;
+  text-align: center;
+}
+
+.project-tree-item__count {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+}
+
+.project-tree-item.is-highlighted {
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.project-tree-group { margin-left: var(--space-3); }
+
+/* ---------- Graph canvas: the only place a grid背景 is allowed ---------- */
+
+.arch__canvas {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Panning happens inside the canvas, never at page level. */
+  overflow: hidden;
+  background-color: #fbfcfb;
+  background-image:
+    radial-gradient(circle, rgb(26 31 28 / 9%) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.graph-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  /* The stage is only a positioning box; pointer events belong on the cards
+     and edges, otherwise its box swallows clicks meant for the canvas and
+     overlay controls (e.g. the collapsed-pane reopen button). */
+  pointer-events: none;
+}
+
+.graph-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+
+.flow-edge { pointer-events: auto; }
+.flow-edge path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.flow-edge text { display: none; fill: var(--ink-muted); font-family: var(--font-body); font-size: 10px; paint-order: stroke; stroke: #fbfcfb; stroke-width: 3px; stroke-linejoin: round; }
+
+/* Edge labels appear only on hover or selection. */
+.flow-edge:hover text, .flow-edge.is-adjacent text { display: block; }
+.flow-edge:hover path, .flow-edge.is-adjacent path { stroke: var(--accent); stroke-width: 2; }
+.flow-edge.is-muted { opacity: 0.25; }
+
+/* Selected-node impact: upstream edges (into the selection) and downstream
+   edges (out of it) get distinct, readable semantics. */
+.flow-edge.is-upstream path {
+  stroke: var(--accent-strong);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 3;
+}
+
+.flow-edge.is-downstream path {
+  stroke: var(--info);
+  stroke-width: 2.5;
+}
+
+.flow-edge.is-upstream text,
+.flow-edge.is-downstream text { display: block; }
+
+.flow-edge.is-upstream text { fill: var(--accent-strong); }
+.flow-edge.is-downstream text { fill: var(--info); }
+
+/* ---------- Node card: name, type, status, one-line summary, port counts ---------- */
+
+.module-card {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 160px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  pointer-events: auto;
+}
+
+.module-card:hover { border-color: var(--ink-faint); }
+.module-card.is-selected { border-color: var(--accent); background: var(--surface-selected); }
+.module-card.is-muted { opacity: 0.4; }
+
+.module-head { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+
+.module-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.module-summary {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.module-meta { display: flex; align-items: center; gap: var(--space-1); flex-wrap: wrap; }
+
+/* Enrichment badges on the node card are real drill-down links. */
+.module-card__link { text-decoration: none; }
+.module-card__link:hover { filter: brightness(0.96); }
+
+.module-ports {
+  display: flex;
+  gap: var(--space-2);
+  color: var(--ink-faint);
+  font-family: var(--font-code);
+  font-size: 10px;
+}
+
+.arch__empty { padding: var(--space-4); color: var(--ink-muted); font-size: var(--text-sm); }
+
+/* ---------- ArchitectureGuide: partial-error banner and empty state ---------- */
+
+.arch__errors {
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-wash);
+}
+
+.arch__errors-title {
+  margin: 0 0 var(--space-2);
+  color: var(--danger);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.arch__errors-list { margin: 0; padding-left: var(--space-4); }
+
+.arch__errors-item { display: flex; gap: var(--space-2); align-items: baseline; color: var(--ink); font-size: var(--text-sm); }
+
+.arch__errors-reason { flex: 1 1 auto; }
+
+.arch__errors-path { color: var(--ink-faint); font-size: var(--text-xs); }
+
+.arch__empty-state { padding: var(--space-4); }
+
+/* ---------- ArchitectureGuide section cards ---------- */
+
+.section-card {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 200px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  pointer-events: auto;
+}
+
+.section-card:hover { border-color: var(--ink-faint); }
+.section-card.is-selected { border-color: var(--accent); background: var(--surface-selected); }
+.section-card.is-muted { opacity: 0.4; }
+
+.section-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section-summary {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Soft attachments (参考资料) shared by every detail view ---------- */
+
+.arch__materials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.arch__materials-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.arch__materials-head { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+
+.arch__materials-guide {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arch__materials-sections { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+
+.arch__materials-section {
+  padding: 1px var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--accent-strong);
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+
+.arch__materials-section:hover { border-color: var(--accent); background: var(--accent-wash); }
+
+.arch__materials-note { margin: 0; color: var(--ink-muted); font-size: var(--text-xs); }
+
+.arch__materials-missing { color: var(--ink-muted); font-size: var(--text-xs); }
+
+.arch__materials-guide-id { color: var(--ink-faint); font-size: var(--text-xs); }
+
+.arch__materials-mismatch {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  background: var(--warning-wash);
+  color: var(--warning);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Graph legend ---------- */
+
+.graph-legend {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 15rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 92%);
+  font-size: var(--text-xs);
+}
+
+.graph-legend__entry { display: flex; gap: var(--space-2); color: var(--ink-muted); }
+
+.graph-legend__term { flex: 0 0 auto; color: var(--ink); font-weight: 600; }
+
+/* Legend collapses to a single toggle so it never permanently covers the canvas. */
+.graph-legend__toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.graph-legend__toggle:hover { color: var(--ink); }
+
+.graph-legend--collapsed .graph-legend__body { display: none; }
+
+/* ---------- Minimap ---------- */
+
+.minimap {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 5;
+  width: 148px;
+  height: 96px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 92%);
+  overflow: hidden;
+}
+
+.minimap__node { position: absolute; background: var(--line-strong); border-radius: 1px; }
+.minimap__node.is-selected { background: var(--accent); }
+
+.minimap__viewport {
+  position: absolute;
+  border: 1px solid var(--accent);
+  background: rgb(47 101 84 / 8%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .arch {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 12rem 1fr;
+    height: auto;
+  }
+
+  .arch__pane { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .arch__resizer { display: none; }
+  .arch__canvas-panel { border-left: 1px solid var(--line); border-radius: 0 0 var(--radius-lg) var(--radius-lg); min-height: 22rem; }
+}

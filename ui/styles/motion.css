@@ -1,0 +1,38 @@
+.sidebar__link,
+.button,
+.segmented__option,
+select,
+.project-tree-item,
+.module-card,
+.rowlist__item,
+.table tbody tr {
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    opacity var(--motion-fast) ease;
+}
+
+.flow-edge path {
+  transition: stroke var(--motion-fast) ease, stroke-width var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+
+.copyable__button { transition: opacity var(--motion-fast) ease; }
+
+/* The drawer and inspector animate position only on open. */
+@keyframes drawer-enter {
+  from { transform: translateX(8px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.drawer,
+.inspector { animation: drawer-enter var(--motion-standard) ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

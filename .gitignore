@@ -1,0 +1,39 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local runtime state
+.asgs/
+.agent-state/
+.codegraph/
+.worktrees/
+.omc/
+.superpowers/

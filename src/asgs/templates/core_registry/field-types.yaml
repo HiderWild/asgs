@@ -1,0 +1,270 @@
+version: 2
+types:
+  text:
+    kind: string
+  boolean:
+    kind: boolean
+  integer:
+    kind: integer
+  annotations:
+    kind: annotations
+  request_type:
+    kind: enum
+    values:
+      - new_feature
+      - behavior_change
+      - bug_fix
+      - performance_target
+      - stability_problem
+      - security_problem
+      - platform_support
+      - data_migration
+  lifecycle_status:
+    kind: enum
+    values: [active, retired]
+  execution_status:
+    kind: enum
+    values: [not_started, active, paused, blocked, completed, cancelled]
+  status:
+    kind: enum
+    values: [active, retired, provisional, planned, paused, blocked, completed, rework_required, cancelled]
+  completion_requirement:
+    kind: enum
+    values: [required, optional]
+  verification_method:
+    kind: enum
+    values: [module_test, user_journey, measurement, manual_inspection]
+  operation:
+    kind: enum
+    values: [create, modify, delete, rename, migrate]
+  migration_kind:
+    kind: enum
+    values: [file, schema, data]
+  restriction_kind:
+    kind: enum
+    values: [path, behavior, interface, data]
+  definition_status:
+    kind: enum
+    values: [active, retired]
+  test_method:
+    kind: enum
+    values: [manual, script, framework_test, binary, hybrid]
+  journey_execution_method:
+    kind: enum
+    values: [manual, automated]
+  outcome:
+    kind: enum
+    values: [passed, failed, error, inconclusive, not_run]
+  evidence_kind:
+    kind: enum
+    values:
+      - assertion_report
+      - ui_observation
+      - backend_effect
+      - real_resource_access
+      - measurement
+      - manual_observation
+      - build_result
+      - artifact
+  failure_class:
+    kind: enum
+    values:
+      - definition_invalid
+      - binding_missing
+      - binding_changed
+      - test_driver_error
+      - observer_error
+      - environment_unavailable
+      - assertion_failed
+      - system_under_test_crashed
+      - evidence_invalid
+      - inconclusive
+  text_list:
+    kind: list
+    item_type: text
+    min_items: 0
+    unique_items: false
+  nonempty_text_list:
+    kind: list
+    item_type: text
+    min_items: 1
+    unique_items: false
+  unique_text_list:
+    kind: list
+    item_type: text
+    min_items: 0
+    unique_items: true
+  unique_nonempty_text_list:
+    kind: list
+    item_type: text
+    min_items: 1
+    unique_items: true
+  evidence_kind_list:
+    kind: list
+    item_type: evidence_kind
+    min_items: 0
+    unique_items: true
+  nonempty_evidence_kind_list:
+    kind: list
+    item_type: evidence_kind
+    min_items: 1
+    unique_items: true
+  user_story:
+    kind: object
+    object_type: user_story
+  user_story_list:
+    kind: list
+    item_type: user_story
+    min_items: 1
+    max_items: 100
+    unique_items: false
+  acceptance_criterion:
+    kind: object
+    object_type: acceptance_criterion
+  acceptance_criterion_list:
+    kind: list
+    item_type: acceptance_criterion
+    min_items: 1
+    max_items: 100
+    unique_items: false
+  journey_step:
+    kind: object
+    object_type: journey_step
+  journey_step_list:
+    kind: list
+    item_type: journey_step
+    min_items: 1
+    max_items: 100
+    unique_items: false
+  request_details:
+    kind: tagged_union
+    union_type: request_details
+  change_restriction:
+    kind: tagged_union
+    union_type: change_restriction
+  change_restriction_list:
+    kind: list
+    item_type: change_restriction
+    min_items: 0
+    max_items: 100
+    unique_items: false
+  planned_change:
+    kind: tagged_union
+    union_type: planned_change
+  planned_change_list:
+    kind: list
+    item_type: planned_change
+    min_items: 1
+    max_items: 100
+    unique_items: false
+  dependency_input:
+    kind: tagged_union
+    union_type: dependency_input
+  dependency_input_list:
+    kind: list
+    item_type: dependency_input
+    min_items: 0
+    max_items: 14
+    unique_items: false
+  requirement_reference:
+    kind: reference
+    target_types: [Requirement]
+    anchor_mode: forbidden
+  requirement_reference_list:
+    kind: list
+    item_type: requirement_reference
+    min_items: 1
+    max_items: 100
+    unique_items: true
+  plan_reference:
+    kind: reference
+    target_types: [Plan]
+    anchor_mode: forbidden
+  stage_reference:
+    kind: reference
+    target_types: [PlanStage]
+    anchor_mode: forbidden
+  stage_reference_list:
+    kind: list
+    item_type: stage_reference
+    min_items: 0
+    max_items: 14
+    unique_items: false
+  task_reference:
+    kind: reference
+    target_types: [Task]
+    anchor_mode: forbidden
+  task_reference_list:
+    kind: list
+    item_type: task_reference
+    min_items: 0
+    unique_items: true
+  profile_reference:
+    kind: reference
+    target_types: [AgentBootstrapProfile]
+    anchor_mode: forbidden
+  contract_reference:
+    kind: reference
+    target_types: [HttpContract, CliContract, EventContract, FileContract, CallableContract]
+    anchor_mode: forbidden
+  contract_ref:
+    kind: object
+    object_type: contract_ref
+  contract_ref_list:
+    kind: list
+    item_type: contract_ref
+    min_items: 0
+    unique_items: true
+  criterion_reference:
+    kind: reference
+    target_types: [Requirement]
+    anchor_mode: required
+  criterion_reference_list:
+    kind: list
+    item_type: criterion_reference
+    min_items: 0
+    unique_items: true
+  test_case_reference:
+    kind: reference
+    target_types: [ModuleTestCase, UserJourneyTestCase]
+    anchor_mode: forbidden
+  test_case_reference_list:
+    kind: list
+    item_type: test_case_reference
+    min_items: 0
+    unique_items: true
+  journey_step_reference:
+    kind: reference
+    target_types: [UserJourneyTestCase]
+    anchor_mode: required
+  journey_step_reference_list:
+    kind: list
+    item_type: journey_step_reference
+    min_items: 0
+    unique_items: true
+  test_binding_reference:
+    kind: reference
+    target_types: [TestBinding]
+    anchor_mode: forbidden
+  test_evidence_reference:
+    kind: reference
+    target_types: [TestEvidence]
+    anchor_mode: forbidden
+  test_evidence_reference_list:
+    kind: list
+    item_type: test_evidence_reference
+    min_items: 1
+    unique_items: true
+  subject_type:
+    kind: enum
+    values: [task, stage, plan]
+  path_list:
+    kind: list
+    item_type: text
+    min_items: 0
+    unique_items: true
+  nonempty_path_list:
+    kind: list
+    item_type: text
+    min_items: 1
+    unique_items: true
